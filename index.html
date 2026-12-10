@@ -20,10 +20,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
 </head>
 <body>
-  <div class="ambient-mesh" aria-hidden="true"></div>
+  <div class="bg-scene" aria-hidden="true">
+    <div class="ambient-mesh"></div>
+    <div class="mesh-orb orb-sapphire"></div>
+    <div class="mesh-orb orb-violet"></div>
+    <div class="mesh-orb orb-teal"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-streams">
+      <span class="stream-lane s1"></span>
+      <span class="stream-lane s2 s-ok"></span>
+      <span class="stream-lane s3"></span>
+      <span class="stream-lane s4 s-ok"></span>
+      <span class="stream-lane s5"></span>
+    </div>
+    <div class="cursor-glow" id="cursor-glow"></div>
+  </div>
   <div class="grain-overlay" aria-hidden="true"></div>
   <div class="page-curtain" aria-hidden="true"></div>
 
@@ -175,6 +189,7 @@
 
     <!-- Core Features Bento Grid -->
     <section id="features" class="section">
+      <div class="section-aura aura-features" aria-hidden="true"></div>
       <div class="container">
         <div class="section-head reveal-block">
           <div class="caps" data-i18n="feat.eyebrow">Engine &amp; Craft</div>
@@ -271,6 +286,7 @@
 
     <!-- Defense-in-Depth Security -->
     <section id="security" class="section">
+      <div class="section-aura aura-security" aria-hidden="true"></div>
       <div class="container">
         <div class="section-head reveal-block">
           <div class="caps" data-i18n="sec.eyebrow">Defense-in-Depth</div>
@@ -333,6 +349,7 @@
 
     <!-- Multi-Browser Extensions -->
     <section id="extensions" class="section">
+      <div class="section-aura aura-extensions" aria-hidden="true"></div>
       <div class="container">
         <div class="section-head reveal-block">
           <div class="caps" data-i18n="ext.eyebrow">Multi-Browser Companion</div>
@@ -382,6 +399,7 @@
 
     <!-- Download & Quick Start -->
     <section id="download" class="section">
+      <div class="section-aura aura-download" aria-hidden="true"></div>
       <div class="container">
         <div class="section-head reveal-block">
           <div class="caps" data-i18n="dl.eyebrow">Get Just Press Download</div>
@@ -482,6 +500,6 @@ python -m venv .venv
     </div>
   </footer>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>

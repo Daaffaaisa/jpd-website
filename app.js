@@ -806,9 +806,49 @@
     } catch {}
   }
 
+  // Smooth GPU-composited cursor spotlight behind frosted glass cards (desktop fine pointer only)
+  function initCursorSpotlight() {
+    const glow = document.getElementById('cursor-glow');
+    if (!glow || prefersReduced) return;
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
+
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.35;
+    let curX = targetX;
+    let curY = targetY;
+    let rafId = null;
+
+    function tick() {
+      curX += (targetX - curX) * 0.12;
+      curY += (targetY - curY) * 0.12;
+      glow.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
+      if (Math.abs(targetX - curX) > 0.4 || Math.abs(targetY - curY) > 0.4) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!glow.classList.contains('active')) glow.classList.add('active');
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mouseleave', () => {
+      glow.classList.remove('active');
+    });
+  }
+
   applyLang(currentLang);
   initScrollReveals();
   initFloatingNav();
+  initCursorSpotlight();
   syncGitHubRelease();
   revealPage();
 })();

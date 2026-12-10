@@ -55,7 +55,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--taste-ground);
+  background: transparent;
   color: var(--taste-ink);
   font-size: 14px;
   line-height: 1.6;
@@ -63,17 +63,208 @@ body {
   position: relative;
 }
 
-/* Fixed 3-orb ambient midnight mesh matching JPD Liquid Glass backdrop */
-.ambient-mesh {
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Multi-Layered Living Liquid-Glass Background Atmosphere
+   1. Drifting 3-orb ambient mesh  2. Masked precision grid
+   3. Parallel data-stream beams   4. Soft cursor spotlight  5. Section auras
+   ========================================================================== */
+
+.bg-scene {
   position: fixed;
   inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--taste-ground);
+}
+
+.ambient-mesh {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(58% 54% at 10% 6%, rgba(54, 120, 255, .36) 0%, rgba(54, 120, 255, 0) 68%),
+    radial-gradient(56% 58% at 92% 88%, rgba(140, 90, 255, .30) 0%, rgba(140, 90, 255, 0) 70%),
+    radial-gradient(50% 52% at 50% 42%, rgba(20, 184, 166, .16) 0%, rgba(20, 184, 166, 0) 72%);
+}
+
+.mesh-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(76px);
+  will-change: transform;
+  opacity: .9;
+}
+
+.orb-sapphire {
+  width: 640px;
+  height: 640px;
+  left: -130px;
+  top: -120px;
+  background: radial-gradient(circle, rgba(54, 120, 255, .44) 0%, rgba(86, 204, 242, .18) 46%, transparent 72%);
+  animation: orbDriftA 20s ease-in-out infinite alternate;
+}
+
+.orb-violet {
+  width: 680px;
+  height: 680px;
+  right: -150px;
+  bottom: -150px;
+  background: radial-gradient(circle, rgba(140, 90, 255, .38) 0%, rgba(54, 120, 255, .14) 48%, transparent 72%);
+  animation: orbDriftB 24s ease-in-out infinite alternate;
+}
+
+.orb-teal {
+  width: 560px;
+  height: 560px;
+  left: 38%;
+  top: 28%;
+  background: radial-gradient(circle, rgba(20, 184, 166, .24) 0%, rgba(86, 204, 242, .14) 48%, transparent 74%);
+  animation: orbDriftC 18s ease-in-out infinite alternate;
+}
+
+@keyframes orbDriftA {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(90px, 65px, 0) scale(1.12); }
+}
+
+@keyframes orbDriftB {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-95px, -70px, 0) scale(1.1); }
+}
+
+@keyframes orbDriftC {
+  0%   { transform: translate3d(-45px, 28px, 0) scale(0.95); }
+  100% { transform: translate3d(65px, -45px, 0) scale(1.14); }
+}
+
+/* Masked Architectural Precision Grid */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(148, 185, 255, .085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 185, 255, .085) 1px, transparent 1px),
+    radial-gradient(circle at 0 0, rgba(86, 204, 242, .34) 1.3px, transparent 1.9px);
+  background-size: 52px 52px;
+  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 42%, #000 38%, rgba(0, 0, 0, .55) 74%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 86% at 50% 42%, #000 38%, rgba(0, 0, 0, .55) 74%, transparent 100%);
+}
+
+/* Parallel Data-Stream Beams (32-stream transfer motif) */
+.bg-streams {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.stream-lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(86, 204, 242, .07);
+}
+
+.stream-lane::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -300px;
+  width: 280px;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent 0%, rgba(86, 204, 242, .65) 55%, rgba(215, 246, 255, .95) 100%);
+  box-shadow: 0 0 14px rgba(86, 204, 242, .75), 0 0 28px rgba(86, 204, 242, .35);
+  will-change: transform;
+  animation: streamGlide var(--dur, 10s) linear var(--delay, 0s) infinite;
+}
+
+.stream-lane.s-ok::after {
+  background: linear-gradient(90deg, transparent 0%, rgba(79, 220, 154, .6) 55%, rgba(210, 255, 232, .9) 100%);
+  box-shadow: 0 0 14px rgba(79, 220, 154, .65), 0 0 26px rgba(79, 220, 154, .3);
+}
+
+.stream-lane.s1 { top: 16%; --dur: 9.5s; --delay: -2s; }
+.stream-lane.s2 { top: 34%; --dur: 12.5s; --delay: -6s; }
+.stream-lane.s3 { top: 53%; --dur: 11s; --delay: -3.5s; }
+.stream-lane.s4 { top: 72%; --dur: 14s; --delay: -8.5s; }
+.stream-lane.s5 { top: 88%; --dur: 10.5s; --delay: -5s; }
+
+@keyframes streamGlide {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  8%   { opacity: .95; }
+  88%  { opacity: .9; }
+  100% { transform: translate3d(calc(100vw + 340px), 0, 0); opacity: 0; }
+}
+
+/* Soft Desktop Cursor Spotlight (visibly illuminates grid & glass surfaces) */
+.cursor-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 640px;
+  height: 640px;
+  margin-left: -320px;
+  margin-top: -320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(86, 204, 242, .18) 0%, rgba(54, 120, 255, .085) 38%, transparent 72%);
+  opacity: 0;
+  transition: opacity 320ms ease-out;
+  will-change: transform, opacity;
+}
+
+.cursor-glow.active {
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  .cursor-glow { display: none; }
+}
+
+/* Section-Tinted Ambient Auras */
+.section {
+  position: relative;
+  isolation: isolate;
+}
+
+.section-aura {
+  position: absolute;
+  inset: -60px 0;
   z-index: -1;
   pointer-events: none;
+}
+
+.aura-features {
   background:
-    radial-gradient(56% 52% at 10% 4%, rgba(54, 120, 255, .30) 0%, rgba(54, 120, 255, 0) 68%),
-    radial-gradient(54% 58% at 92% 88%, rgba(140, 90, 255, .24) 0%, rgba(140, 90, 255, 0) 70%),
-    radial-gradient(44% 46% at 50% 42%, rgba(20, 184, 166, .10) 0%, rgba(20, 184, 166, 0) 70%),
-    var(--taste-ground);
+    radial-gradient(50% 56% at 16% 44%, rgba(54, 120, 255, .20) 0%, transparent 70%),
+    radial-gradient(44% 50% at 86% 62%, rgba(86, 204, 242, .16) 0%, transparent 70%);
+}
+
+.aura-security {
+  background:
+    radial-gradient(48% 58% at 78% 46%, rgba(246, 189, 90, .17) 0%, transparent 70%),
+    radial-gradient(42% 50% at 16% 66%, rgba(54, 120, 255, .13) 0%, transparent 70%);
+}
+
+.aura-extensions {
+  background:
+    radial-gradient(48% 56% at 22% 50%, rgba(140, 90, 255, .19) 0%, transparent 70%),
+    radial-gradient(44% 52% at 82% 56%, rgba(86, 204, 242, .14) 0%, transparent 70%);
+}
+
+.aura-download {
+  background:
+    radial-gradient(50% 58% at 28% 48%, rgba(86, 204, 242, .18) 0%, transparent 70%),
+    radial-gradient(46% 56% at 78% 60%, rgba(79, 220, 154, .16) 0%, transparent 70%);
 }
 
 a {
@@ -1552,8 +1743,15 @@ body.page-leaving .page-curtain {
     scroll-behavior: auto;
   }
 
-  .grain-overlay {
+  .grain-overlay,
+  .mesh-orb,
+  .stream-lane::after {
     animation: none !important;
+  }
+
+  .stream-lane::after,
+  .cursor-glow {
+    display: none !important;
   }
 
   .page-curtain {
