@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://get-jpd.vercel.app/sitemap.xml
