@@ -17,22 +17,48 @@
   /* ------------------------------------------------------------------------
      Portfolio-Inspired Page Transition & Reveal Controller
      ------------------------------------------------------------------------ */
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  const navEntries = performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
+  const isReload = navEntries.length > 0 && navEntries[0].type === 'reload';
+
+  if (isReload) {
+    try { sessionStorage.removeItem('jpd-scroll-target'); } catch {}
+    if (location.hash) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  } else if (!location.hash) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+
+  window.addEventListener('beforeunload', () => {
+    window.scrollTo(0, 0);
+  });
+
   document.body.classList.add('js-transitions');
 
   function revealPage() {
     document.body.classList.remove('page-leaving');
+    if (isReload) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
     if (prefersReduced) {
       document.body.classList.add('page-ready');
       return;
     }
     // 100ms dark breath beat matching daffakporto.vercel.app route mount
     setTimeout(() => {
+      if (isReload) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       document.body.classList.add('page-ready');
       handleReturnScroll();
     }, 100);
   }
 
   function handleReturnScroll() {
+    if (isReload) return;
     let targetHash = '';
     try {
       targetHash = sessionStorage.getItem('jpd-scroll-target') || '';
